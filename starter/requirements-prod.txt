@@ -1,0 +1,26 @@
+# Runtime-only dependencies for the API container (Docker / ECS).
+# Dev, data and test tooling (dvc, deepchecks, locust, pytest, datasets) stay in
+# requirements.txt. torch comes from PyTorch's CPU-only index: the default PyPI
+# Linux wheel bundles CUDA libraries (several GB) that a CPU-only Fargate task
+# never uses. The "+cpu" pin makes the build fail loudly rather than silently
+# fall back to the CUDA wheel.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.11.0+cpu
+
+# Model
+numpy<2
+transformers>=4.40.2,<5
+huggingface-hub<1.0
+safetensors
+
+# API
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+pydantic==2.7.1
+python-dotenv==1.0.1
+prometheus-client==0.20.0
+
+# MLflow client only: enough to load models:/<name>@<alias> when
+# MODEL_SOURCE=mlflow (docker compose). The full server package is not needed.
+mlflow-skinny==2.16.2
+pandas>=2.0.0

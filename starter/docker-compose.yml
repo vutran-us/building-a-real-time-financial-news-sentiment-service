@@ -1,0 +1,42 @@
+# Task 4: run the FastAPI service locally.
+# Docs: https://docs.docker.com/compose/compose-file/
+# Do NOT run this in the Udacity workspace (rubric rule); use your own machine.
+
+services:
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: finbert-api:local
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      # Inside the container MLflow is reached through the host gateway.
+      MLFLOW_TRACKING_URI: http://host.docker.internal:5000
+      API_PORT: "8000"
+    volumes:
+      # Same paths as on the host so local file:// artifact URIs still resolve.
+      - ./mlruns:/srv/mlruns:ro
+      - ./mlartifacts:/srv/mlartifacts:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 90s
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      api:
+        condition: service_healthy

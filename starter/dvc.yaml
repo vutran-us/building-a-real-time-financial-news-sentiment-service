@@ -1,0 +1,29 @@
+# Task 1: two-stage data preparation pipeline.
+# Docs: https://doc.dvc.org/user-guide/pipelines/defining-pipelines
+stages:
+  prepare:
+    # Download the labelled financial headlines from HuggingFace (HF_DATASET_ID)
+    # and split them into train/test sets.
+    cmd: python scripts/load_data.py
+    deps:
+      - scripts/load_data.py
+    params:
+      - prepare.data_dir
+      - prepare.test_size
+      - prepare.random_seed
+    outs:
+      - data/train.csv
+      - data/test.csv
+
+  clean:
+    # Clean raw social-media posts into the production "stream" dataset.
+    cmd: python scripts/clean_data.py
+    deps:
+      - scripts/clean_data.py
+      - data/raw_stream.csv
+    params:
+      - clean.data_dir
+      - clean.min_words
+      - clean.max_words
+    outs:
+      - data/stream.csv

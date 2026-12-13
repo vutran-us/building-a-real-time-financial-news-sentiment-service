@@ -1,0 +1,13 @@
+# Task 6: scrape the FastAPI /metrics endpoint.
+# Docs: https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: "finbert-api"
+    scrape_interval: 15s
+    metrics_path: /metrics
+    static_configs:
+      # "api" is the compose service name of the FastAPI container.
+      - targets: ["api:8000"]

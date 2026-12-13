@@ -1,0 +1,11 @@
+# Pin the lint rule set so CI does not break when a newer ruff release widens
+# its default rules (ruff 0.17 flags provided starter code, e.g. BLE001 in
+# scripts/smoke_test.py). E4/E7/E9/F are ruff's long-standing defaults; I adds
+# import sorting.
+target-version = "py312"
+
+[lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[lint.isort]
+known-first-party = ["app"]

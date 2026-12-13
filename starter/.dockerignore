@@ -1,0 +1,18 @@
+# Keep secrets, data, model stores and tooling out of the build context.
+.env
+.env.*
+!.env.example
+.git
+.github
+.dvc
+data/
+mlruns/
+mlartifacts/
+reports/
+.nlp-models/
+tests/
+monitoring/
+**/__pycache__
+*.pyc
+.venv
+venv
