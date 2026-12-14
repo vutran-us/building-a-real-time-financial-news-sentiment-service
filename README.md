@@ -1,5 +1,7 @@
 # Building a Real-Time Financial News Sentiment Service 
 
+> **Reviewer:** results and screenshots per rubric task are in [SUBMISSION.md](SUBMISSION.md).
+
 Operationalise a pre-trained financial news sentiment classifier by building the full MLOps stack: data versioning, model registry, REST API, containerisation, CI/CD, and production monitoring.
 
 By the end of this project, you will be able to:
