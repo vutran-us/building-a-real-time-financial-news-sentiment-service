@@ -1,7 +1,9 @@
 {
   "family": "finbert-api",
   "networkMode": "awsvpc",
-  "requiresCompatibilities": ["FARGATE"],
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
   "cpu": "512",
   "memory": "2048",
   "runtimePlatform": {
@@ -16,30 +18,57 @@
       "essential": true,
       "user": "10001",
       "portMappings": [
-        { "containerPort": 80, "protocol": "tcp", "name": "http" }
+        {
+          "containerPort": 80,
+          "protocol": "tcp",
+          "name": "http"
+        }
       ],
       "environment": [
-        { "name": "API_PORT", "value": "80" },
-        { "name": "MODEL_SOURCE", "value": "huggingface" },
-        { "name": "HF_HUB_OFFLINE", "value": "1" },
-        { "name": "OMP_NUM_THREADS", "value": "1" },
-        { "name": "MAX_BATCH_SIZE", "value": "32" },
-        { "name": "LOG_LEVEL", "value": "INFO" }
+        {
+          "name": "API_PORT",
+          "value": "80"
+        },
+        {
+          "name": "MODEL_SOURCE",
+          "value": "huggingface"
+        },
+        {
+          "name": "HF_HUB_OFFLINE",
+          "value": "1"
+        },
+        {
+          "name": "OMP_NUM_THREADS",
+          "value": "1"
+        },
+        {
+          "name": "MAX_BATCH_SIZE",
+          "value": "32"
+        },
+        {
+          "name": "LOG_LEVEL",
+          "value": "INFO"
+        }
       ],
       "systemControls": [
-        { "namespace": "net.ipv4.ip_unprivileged_port_start", "value": "80" }
-      ],
-      "readonlyRootFilesystem": true,
-      "mountPoints": [
-        { "sourceVolume": "tmp", "containerPath": "/tmp", "readOnly": false }
+        {
+          "namespace": "net.ipv4.ip_unprivileged_port_start",
+          "value": "80"
+        }
       ],
       "linuxParameters": {
         "initProcessEnabled": true,
-        "capabilities": { "drop": ["ALL"] }
+        "capabilities": {
+          "drop": [
+            "ALL"
+          ]
+        }
       },
       "healthCheck": {
         "command": [
-          "CMD", "python", "-c",
+          "CMD",
+          "python",
+          "-c",
           "import urllib.request; urllib.request.urlopen('http://127.0.0.1:80/health', timeout=4)"
         ],
         "interval": 30,
@@ -57,6 +86,5 @@
         }
       }
     }
-  ],
-  "volumes": [{ "name": "tmp" }]
+  ]
 }
