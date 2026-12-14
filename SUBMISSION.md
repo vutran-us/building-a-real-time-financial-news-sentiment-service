@@ -15,6 +15,21 @@ Results from running the project end to end on 2026-12-13/14. All screenshots ar
 | 5 | ECS Fargate deployment | [09-ecs-service-running.png](starter/screenshots/09-ecs-service-running.png), [10-endpoint-predict.png](starter/screenshots/10-endpoint-predict.png) | `finbert-api-service` 1/1 running and healthy; public `/health` ok and `/predict` returns sentiment |
 | 6 | Production monitoring (MLflow) | [07-mlflow-monitoring-stream.png](starter/screenshots/07-mlflow-monitoring-stream.png) | `pct_positive`, `pct_negative`, `pct_neutral`, `avg_confidence` and `avg_latency_ms` logged per window |
 
+## Where each deliverable is
+
+The project lives in `starter/`, the layout Udacity provided. The workflow is at the repo root so GitHub Actions can run it.
+
+| Task | Deliverable files |
+|---|---|
+| 1 DVC | [starter/dvc.yaml](starter/dvc.yaml), [starter/dvc.lock](starter/dvc.lock), [starter/params.yaml](starter/params.yaml) |
+| 2 MLflow | [starter/scripts/evaluate.py](starter/scripts/evaluate.py), [starter/scripts/promote.py](starter/scripts/promote.py) |
+| 3 API + tests | [starter/app/main.py](starter/app/main.py), [starter/tests/test_api.py](starter/tests/test_api.py), [starter/scripts/locustfile.py](starter/scripts/locustfile.py) |
+| 4 Containers | [starter/Dockerfile](starter/Dockerfile), [starter/docker-compose.yml](starter/docker-compose.yml), [starter/requirements-prod.txt](starter/requirements-prod.txt) |
+| 5 CI/CD | [.github/workflows/ci-cd.yml](.github/workflows/ci-cd.yml), [starter/scripts/run_deepchecks.py](starter/scripts/run_deepchecks.py), AWS scripts in [starter/aws/](starter/aws/) |
+| 6 Monitoring | [starter/app/main.py](starter/app/main.py) (metrics and JSON logs), [starter/prometheus.yml](starter/prometheus.yml), [starter/monitoring/stream.py](starter/monitoring/stream.py) |
+
+Stand-out item implemented: `requirements-prod.txt` installs a CPU-only PyTorch wheel with `--no-cache-dir` to keep the image small.
+
 ## Notes
 
 - **Model quality:** f1_weighted 0.59 clears the gate, but neutral recall is only 0.14, so the model rarely predicts "neutral". A retrain or threshold tuning would be the next improvement.
